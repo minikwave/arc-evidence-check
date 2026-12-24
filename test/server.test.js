@@ -30,6 +30,7 @@ test("lookup server: health, page, settled check, mismatch, refusal and unknown"
   const health = await (await fetch(base + "/health")).json();
   assert.equal(health.status, "ok");
   assert.equal(health.mode, "lookup");
+  assert.equal(health.demo, false);
   assert.equal(health.network, "eip155:5042002");
   assert.equal(health.readOnly, true);
   assert.ok(health.networks.includes("eip155:5042"));
@@ -74,6 +75,7 @@ test("demo server accepts only a scenario name and labels every answer as demo",
 
   const health = await (await fetch(base + "/health")).json();
   assert.equal(health.mode, "demo");
+  assert.equal(health.demo, true);
   assert.match(await (await fetch(base)).text(), /DEMO/i);
 
   const ok = await fetch(base + "/check", {
