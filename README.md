@@ -1,5 +1,7 @@
 # arc-evidence-check
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release: v0.1.0](https://img.shields.io/github/v/release/minikwave/arc-evidence-check?label=release)](https://github.com/minikwave/arc-evidence-check/releases/latest)
+
 Check a USDC settlement on **Arc** against what was expected. Read-only, deterministic, no wallet.
 
 This is the Arc counterpart of [x402-evidence-check](https://github.com/minikwave/x402-evidence-check)
@@ -9,11 +11,12 @@ canonical block at its height, and returns one five-state evidence status:
 
 `VERIFIED` · `PENDING` · `STALE` · `UNKNOWN` · `REFUSED`
 
-> **Status (2026-12-24, v0.1.0):** public repository with a runnable package. No public demo is
-> deployed yet. Everything here was run locally: `npm test` (75/75 pass), the synthetic demo, a
-> read-only probe of the Arc testnet RPC, and read-only lookups of two real Arc testnet
-> transactions that returned `VERIFIED`. It does not move funds and does not claim an Arc mainnet
-> product.
+> **Status (2026-12-24, v0.1.0):** public repository with a runnable package and a public
+> synthetic-only demo at <https://arc-evidence-check-demo-staging.up.railway.app>. `npm test`
+> (75/75 pass), the synthetic demo, a read-only probe of the Arc testnet RPC, and read-only
+> lookups of two real Arc testnet transactions that returned `VERIFIED` were run; the public
+> demo serves the same checked-in synthetic fixtures and never calls an RPC. It does not move
+> funds and does not claim an Arc mainnet product.
 
 ## What it does and does not do
 
@@ -55,6 +58,11 @@ npm start                # local HTTP service, lookup mode (http://localhost:300
 node server.js --demo    # local HTTP service, synthetic-only demo mode
 ```
 
+Public demo (synthetic only, no RPC): <https://arc-evidence-check-demo-staging.up.railway.app> —
+press a scenario button, or `POST /check` with `{"scenario":"settled"}`. `GET /health` reports
+`mode`, `network` and the deployed commit. The same page is served locally by
+`node server.js --demo`.
+
 Live read-only lookup of a recorded Arc testnet transaction (no wallet, no transaction sent):
 
 ```sh
@@ -80,8 +88,9 @@ show it, against a read-only RPC probe. Details and sources: [docs/ARC-TESTNET-P
 
 > The endpoint `https://rpc.testnet.arc.network` that appeared in earlier working notes did **not**
 > resolve on 2026-12-24. The official endpoint in the docs is `https://rpc.testnet.arc.io`.
+> `rpc.testnet.arc.io` / `rpc.mainnet.arc.io` are JSON-RPC POST endpoints (a browser GET returns 404).
 > The docs page prints the system emitter as a mixed-case literal that is 41 hex digits long; the
-> address in real Arc logs is the 40-hex `0xfffffffffffffffffffffffffffffffffffffffe` used here.
+> address in real Arc logs is the 40-hex `0xfffffffffffffffffffffffffffffffffffe` used here.
 
 ## How a result is decided
 
@@ -239,7 +248,8 @@ a SHA-256 audit pack.
 - Fixtures are synthetic (24) and recorded from Arc testnet (2 transactions, 4 checks); mainnet
   is configured from the official docs and probed for chain ID only, not exercised with recorded
   mainnet receipts.
-- The public demo is synthetic-only; live lookups require the self-hosted server or CLI.
+- The public demo (<https://arc-evidence-check-demo-staging.up.railway.app>) is synthetic-only;
+  live lookups require the self-hosted server or CLI.
 - Not audited. No smart contract is deployed by this project.
 
 ## Related
