@@ -1,0 +1,19 @@
+{
+  "id": "12-unsupported-network",
+  "kind": "synthetic",
+  "category": "refused",
+  "description": "The request names Base (eip155:8453), the chain x402-evidence-check supports. This Arc check refuses it instead of guessing.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000",
+    "network": "eip155:8453"
+  },
+  "rpc": {},
+  "expect": {
+    "verified": false,
+    "status": "REFUSED",
+    "reason": "unsupported_network"
+  }
+}

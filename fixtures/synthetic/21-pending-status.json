@@ -1,0 +1,28 @@
+{
+  "id": "21-pending-status",
+  "kind": "synthetic",
+  "category": "pending",
+  "description": "A receipt-like object with status pending. Nothing is settled yet: PENDING.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": {
+      "status": "pending",
+      "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "blockNumber": "0x4b47eaa",
+      "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "logs": []
+    },
+    "block": null
+  },
+  "expect": {
+    "verified": false,
+    "status": "PENDING",
+    "reason": "pending_or_unknown"
+  }
+}

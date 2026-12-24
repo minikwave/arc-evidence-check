@@ -1,0 +1,31 @@
+{
+  "id": "08-reverted-tx",
+  "kind": "synthetic",
+  "category": "reverted",
+  "description": "The transaction was included but reverted (status 0x0), for example a USDC blocklist revert. Nothing settled.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": {
+      "status": "0x0",
+      "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "blockNumber": "0x4b47eaa",
+      "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "logs": []
+    },
+    "block": {
+      "number": 78937770,
+      "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "expect": {
+    "verified": false,
+    "status": "REFUSED",
+    "reason": "tx_not_success"
+  }
+}

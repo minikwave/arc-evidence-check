@@ -1,0 +1,22 @@
+{
+  "id": "02-pending-no-receipt",
+  "kind": "synthetic",
+  "category": "pending",
+  "description": "The node has no receipt for the hash yet (eth_getTransactionReceipt returns null). Check the same hash again later.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": null,
+    "block": null
+  },
+  "expect": {
+    "verified": false,
+    "status": "PENDING",
+    "reason": "pending_or_unknown"
+  }
+}

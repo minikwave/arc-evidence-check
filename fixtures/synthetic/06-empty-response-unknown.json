@@ -1,0 +1,22 @@
+{
+  "id": "06-empty-response-unknown",
+  "kind": "synthetic",
+  "category": "empty_response",
+  "description": "The receipt lookup answers with an empty object (no status, no logs). An empty answer is not evidence for or against the claim: UNKNOWN.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": {},
+    "block": null
+  },
+  "expect": {
+    "verified": false,
+    "status": "UNKNOWN",
+    "reason": "empty_response"
+  }
+}

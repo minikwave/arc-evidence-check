@@ -1,0 +1,18 @@
+{
+  "id": "14-demo-placeholder",
+  "kind": "synthetic",
+  "category": "refused",
+  "description": "The all-zero sample hash is a placeholder and never triggers a lookup.",
+  "request": {
+    "transactionHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {},
+  "expect": {
+    "verified": false,
+    "status": "REFUSED",
+    "reason": "demo_placeholder"
+  }
+}

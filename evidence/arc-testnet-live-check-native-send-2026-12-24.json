@@ -1,0 +1,46 @@
+{
+  "live": true,
+  "readOnly": true,
+  "fixture": "recorded-tx-0791f107-native-send",
+  "rpcUrl": "https://rpc.testnet.arc.io",
+  "at": "2026-12-24T02:11:04.283Z",
+  "result": {
+    "verified": true,
+    "status": "VERIFIED",
+    "reason": "ok",
+    "network": "eip155:5042002",
+    "expectedChainId": 5042002,
+    "observedChainId": 5042002,
+    "transactionHash": "0x0791f1078f961b6f8383e0926b699fcf486c353ec048921cb42e7602c880f63c",
+    "detail": {
+      "expected": {
+        "payer": "0x50f446330bacee7e9211e4a5666d0aa97115924c",
+        "payee": "0xc5c68144edac2e1872f744c2b07acc5a78f6e63e",
+        "amountMinor": "1000000",
+        "decimals": 6
+      },
+      "block": {
+        "number": 78937770,
+        "hash": "0xaac7dc097c1703d805f7da0a2f135bbf84a275055b70782fd8479938c7290534",
+        "canonical": true
+      },
+      "transfers": [
+        {
+          "from": "0x50f446330bacee7e9211e4a5666d0aa97115924c",
+          "to": "0xc5c68144edac2e1872f744c2b07acc5a78f6e63e",
+          "amountMinor": "1000000",
+          "amountNative18": "1000000000000000000",
+          "emitters": [
+            "native"
+          ],
+          "logIndexes": [
+            "0x0"
+          ]
+        }
+      ],
+      "matched": 1,
+      "otherTokenLogs": 0,
+      "otherLogs": 1
+    }
+  }
+}

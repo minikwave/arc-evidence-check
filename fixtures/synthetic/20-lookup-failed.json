@@ -1,0 +1,23 @@
+{
+  "id": "20-lookup-failed",
+  "kind": "synthetic",
+  "category": "unknown",
+  "description": "The RPC lookup failed (HTTP or JSON-RPC error). Inconclusive: UNKNOWN.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": null,
+    "block": null,
+    "receiptError": "HttpRequestError"
+  },
+  "expect": {
+    "verified": false,
+    "status": "UNKNOWN",
+    "reason": "lookup_failed"
+  }
+}

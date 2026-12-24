@@ -1,0 +1,48 @@
+{
+  "id": "07-settled-native-only",
+  "kind": "synthetic",
+  "category": "settled",
+  "description": "A plain native USDC send emits only the system emitter Transfer log (EIP-7708, 18 decimals): 2500000 * 10^12 = 2.500000 USDC. Matched in 18 decimals against the 6-decimal expectation.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "2500000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": {
+      "status": "0x1",
+      "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "blockNumber": "0x4b47eaa",
+      "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "logs": [
+        {
+          "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000001111111111111111111111111111111111111111",
+            "0x0000000000000000000000002222222222222222222222222222222222222222"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000022b1c8c1227a0000",
+          "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "blockNumber": "0x4b47eaa",
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "logIndex": "0x0",
+          "removed": false
+        }
+      ]
+    },
+    "block": {
+      "number": 78937770,
+      "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "expect": {
+    "verified": true,
+    "status": "VERIFIED",
+    "reason": "ok",
+    "matched": 1,
+    "transfers": 1
+  }
+}

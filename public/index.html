@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check an Arc USDC payment</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    h1 { font-size: 1.5rem; }
+    .help { color: #444; font-size: 0.95rem; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    .hint { font-weight: normal; color: #666; font-size: 0.85rem; }
+    input, select { width: 100%; padding: 10px; margin-top: 4px; box-sizing: border-box; font-size: 0.95rem; }
+    button { width: 100%; padding: 12px; margin-top: 12px; background: #111; color: #fff; border: none; font-size: 1rem; cursor: pointer; }
+    button.secondary { background: #eee; color: #111; margin-top: 8px; }
+    #result { margin-top: 24px; padding: 16px; background: #f7f7f7; border-radius: 8px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+    .note { font-size: 0.85rem; color: #555; }
+    .badge { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Check an Arc USDC payment</h1>
+  <p class="help">Read-only settlement evidence for Arc. Arc testnet (eip155:5042002) is the default. This page does not move money and needs no wallet.</p>
+
+  <label>Network
+    <select id="network">
+      <option value="eip155:5042002">Arc Testnet (5042002)</option>
+      <option value="eip155:5042">Arc (5042)</option>
+    </select>
+  </label>
+  <label>Transaction hash <span class="hint">0x + 64 hex</span>
+    <input id="transactionHash" placeholder="0x...">
+  </label>
+  <label>Expected payer <span class="hint">who should have paid</span>
+    <input id="expectedPayer" placeholder="0x...">
+  </label>
+  <label>Expected payee <span class="hint">who should have received</span>
+    <input id="expectedPayee" placeholder="0x...">
+  </label>
+  <label>Expected amount in minor units <span class="hint">USDC has 6 decimals: 1000000 means 1 USDC</span>
+    <input id="expectedAmountMinor" placeholder="1000000" inputmode="numeric">
+  </label>
+
+  <button id="check" type="button">Check payment</button>
+  <button id="fill-sample" class="secondary" type="button">Fill sample placeholders</button>
+  <p class="note">Sample values are placeholders only. They never confirm a real payment.</p>
+
+  <div id="result">Result appears here.</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("fill-sample").addEventListener("click", () => {
+      $("transactionHash").value = "0x" + "0".repeat(64);
+      $("expectedPayer").value = "0x" + "1".repeat(40);
+      $("expectedPayee").value = "0x" + "2".repeat(40);
+      $("expectedAmountMinor").value = "1000000";
+      $("result").textContent = "Sample placeholders filled. Press Check payment to see demo_placeholder.";
+    });
+    $("check").addEventListener("click", async () => {
+      $("result").textContent = "Checking...";
+      const body = {
+        network: $("network").value,
+        transactionHash: $("transactionHash").value.trim(),
+        expectedPayer: $("expectedPayer").value.trim(),
+        expectedPayee: $("expectedPayee").value.trim(),
+        expectedAmountMinor: $("expectedAmountMinor").value.trim(),
+      };
+      try {
+        const response = await fetch("/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+        const data = await response.json();
+        $("result").textContent = "HTTP " + response.status + "\n" + JSON.stringify(data, null, 2);
+      } catch (error) {
+        $("result").textContent = "Request failed: " + error;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "id": "11-rpc-timeout",
+  "kind": "synthetic",
+  "category": "unknown",
+  "description": "The receipt RPC call timed out. Inconclusive: UNKNOWN. Retry the lookup; never use it to trigger another payment.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": null,
+    "block": null,
+    "receiptError": "TimeoutError"
+  },
+  "expect": {
+    "verified": false,
+    "status": "UNKNOWN",
+    "reason": "timeout"
+  }
+}

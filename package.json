@@ -1,0 +1,19 @@
+{
+  "name": "arc-evidence-check",
+  "version": "0.1.0",
+  "description": "Read-only USDC settlement evidence check for Arc (Arc Testnet 5042002, Arc 5042).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Blockwave Labs / Minik Kim",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "demo": "node scripts/demo.mjs",
+    "probe": "node scripts/probe.mjs"
+  },
+  "dependencies": {}
+}

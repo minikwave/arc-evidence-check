@@ -1,0 +1,104 @@
+{
+  "id": "recorded-tx-e8ddfa7a-erc20-swap",
+  "kind": "recorded-arc-testnet",
+  "category": "settled",
+  "description": "Real Arc testnet transaction: a swap that emits an EURC Transfer (ignored), a native USDC Transfer of 9042054e12 and an ERC-20 USDC Transfer of 9042054, plus one 4-topic contract log. The two USDC logs are one movement of 9.042054 USDC.",
+  "recordedAt": "2026-12-24T02:10:00Z",
+  "source": "eth_getTransactionReceipt and eth_getBlockByNumber, read-only, via https://rpc.testnet.arc.io",
+  "explorer": "https://explorer.testnet.arc.io/tx/0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+  "request": {
+    "transactionHash": "0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+    "expectedPayer": "0x5794a8284a29493871fbfa3c4f343d42001424d6",
+    "expectedPayee": "0x5fd76a07bb680aec56713ddf6ebfadf2ccadcb43",
+    "expectedAmountMinor": "9042054"
+  },
+  "rpc": {
+    "chainId": 5042002,
+    "receipt": {
+      "status": "0x1",
+      "transactionHash": "0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+      "blockNumber": "0x4b47eab",
+      "blockHash": "0x90f3ffb36bed6535098163b13583b6ec2f3c24a162987ebff7e57a4c8d15ef84",
+      "logs": [
+        {
+          "address": "0x89b50855aa3be2f677cd6303cec089b5f319d72a",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000005fd76a07bb680aec56713ddf6ebfadf2ccadcb43",
+            "0x0000000000000000000000005794a8284a29493871fbfa3c4f343d42001424d6"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000403c88",
+          "blockHash": "0x90f3ffb36bed6535098163b13583b6ec2f3c24a162987ebff7e57a4c8d15ef84",
+          "blockNumber": "0x4b47eab",
+          "blockTimestamp": "0x6b2c7d6b",
+          "transactionHash": "0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+          "transactionIndex": "0x1",
+          "logIndex": "0x0",
+          "removed": false
+        },
+        {
+          "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000005794a8284a29493871fbfa3c4f343d42001424d6",
+            "0x0000000000000000000000005fd76a07bb680aec56713ddf6ebfadf2ccadcb43"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000007d7bd434c5e66000",
+          "blockHash": "0x90f3ffb36bed6535098163b13583b6ec2f3c24a162987ebff7e57a4c8d15ef84",
+          "blockNumber": "0x4b47eab",
+          "blockTimestamp": "0x6b2c7d6b",
+          "transactionHash": "0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+          "transactionIndex": "0x1",
+          "logIndex": "0x1",
+          "removed": false
+        },
+        {
+          "address": "0x3600000000000000000000000000000000000000",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000005794a8284a29493871fbfa3c4f343d42001424d6",
+            "0x0000000000000000000000005fd76a07bb680aec56713ddf6ebfadf2ccadcb43"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000089f886",
+          "blockHash": "0x90f3ffb36bed6535098163b13583b6ec2f3c24a162987ebff7e57a4c8d15ef84",
+          "blockNumber": "0x4b47eab",
+          "blockTimestamp": "0x6b2c7d6b",
+          "transactionHash": "0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+          "transactionIndex": "0x1",
+          "logIndex": "0x2",
+          "removed": false
+        },
+        {
+          "address": "0x5794a8284a29493871fbfa3c4f343d42001424d6",
+          "topics": [
+            "0xcd3829a3813dc3cdd188fd3d01dcf3268c16be2fdd2dd21d0665418816e46062",
+            "0x0000000000000000000000005fd76a07bb680aec56713ddf6ebfadf2ccadcb43",
+            "0x00000000000000000000000089b50855aa3be2f677cd6303cec089b5f319d72a",
+            "0x0000000000000000000000003600000000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000403c88000000000000000000000000000000000000000000000000000000000089f886",
+          "blockHash": "0x90f3ffb36bed6535098163b13583b6ec2f3c24a162987ebff7e57a4c8d15ef84",
+          "blockNumber": "0x4b47eab",
+          "blockTimestamp": "0x6b2c7d6b",
+          "transactionHash": "0xe8ddfa7ac1c329000e413f025e91011ba3c18c7d842248171f5049a070c80f22",
+          "transactionIndex": "0x1",
+          "logIndex": "0x3",
+          "removed": false
+        }
+      ]
+    },
+    "block": {
+      "number": 78937771,
+      "hash": "0x90f3ffb36bed6535098163b13583b6ec2f3c24a162987ebff7e57a4c8d15ef84"
+    }
+  },
+  "expect": {
+    "verified": true,
+    "status": "VERIFIED",
+    "reason": "ok",
+    "matched": 1,
+    "transfers": 1,
+    "otherTokenLogs": 1,
+    "otherLogs": 1
+  }
+}

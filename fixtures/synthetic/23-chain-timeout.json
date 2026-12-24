@@ -1,0 +1,20 @@
+{
+  "id": "23-chain-timeout",
+  "kind": "synthetic",
+  "category": "unknown",
+  "description": "The chain guard call (eth_chainId) timed out before any receipt was read.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": "1000000"
+  },
+  "rpc": {
+    "chainError": "TimeoutError"
+  },
+  "expect": {
+    "verified": false,
+    "status": "UNKNOWN",
+    "reason": "timeout"
+  }
+}

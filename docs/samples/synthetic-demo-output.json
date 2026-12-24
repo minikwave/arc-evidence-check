@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-24T02:10:47.946Z",
+  "demo": true,
+  "results": [
+    {
+      "demo": true,
+      "scenario": "settled",
+      "fixture": "01-settled-erc20-pair",
+      "sampleMatched": true,
+      "status": "VERIFIED",
+      "reason": "ok",
+      "expectedStatus": "VERIFIED",
+      "expectedReason": "ok",
+      "matchedExpectation": true,
+      "matchedTransfers": 1
+    },
+    {
+      "demo": true,
+      "scenario": "pending",
+      "fixture": "02-pending-no-receipt",
+      "sampleMatched": false,
+      "status": "PENDING",
+      "reason": "pending_or_unknown",
+      "expectedStatus": "PENDING",
+      "expectedReason": "pending_or_unknown",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    },
+    {
+      "demo": true,
+      "scenario": "chain_id_mismatch",
+      "fixture": "03-chain-id-mismatch",
+      "sampleMatched": false,
+      "status": "REFUSED",
+      "reason": "chain_mismatch",
+      "expectedStatus": "REFUSED",
+      "expectedReason": "chain_mismatch",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    },
+    {
+      "demo": true,
+      "scenario": "token_address_mismatch",
+      "fixture": "04-token-address-mismatch",
+      "sampleMatched": false,
+      "status": "REFUSED",
+      "reason": "transfer_mismatch",
+      "expectedStatus": "REFUSED",
+      "expectedReason": "transfer_mismatch",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    },
+    {
+      "demo": true,
+      "scenario": "amount_short",
+      "fixture": "05-amount-short",
+      "sampleMatched": false,
+      "status": "REFUSED",
+      "reason": "transfer_mismatch",
+      "expectedStatus": "REFUSED",
+      "expectedReason": "transfer_mismatch",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    },
+    {
+      "demo": true,
+      "scenario": "empty_response",
+      "fixture": "06-empty-response-unknown",
+      "sampleMatched": false,
+      "status": "UNKNOWN",
+      "reason": "empty_response",
+      "expectedStatus": "UNKNOWN",
+      "expectedReason": "empty_response",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    },
+    {
+      "demo": true,
+      "scenario": "native_only",
+      "fixture": "07-settled-native-only",
+      "sampleMatched": true,
+      "status": "VERIFIED",
+      "reason": "ok",
+      "expectedStatus": "VERIFIED",
+      "expectedReason": "ok",
+      "matchedExpectation": true,
+      "matchedTransfers": 1
+    },
+    {
+      "demo": true,
+      "scenario": "reverted",
+      "fixture": "08-reverted-tx",
+      "sampleMatched": false,
+      "status": "REFUSED",
+      "reason": "tx_not_success",
+      "expectedStatus": "REFUSED",
+      "expectedReason": "tx_not_success",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    },
+    {
+      "demo": true,
+      "scenario": "stale",
+      "fixture": "10-stale-blockhash",
+      "sampleMatched": false,
+      "status": "STALE",
+      "reason": "stale_receipt",
+      "expectedStatus": "STALE",
+      "expectedReason": "stale_receipt",
+      "matchedExpectation": true,
+      "matchedTransfers": 0
+    }
+  ]
+}

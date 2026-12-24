@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arc evidence check — DEMO (synthetic)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    .banner { background: #111; color: #fff; padding: 8px 12px; border-radius: 6px; font-weight: 700; }
+    .help { color: #444; font-size: 0.95rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    button { padding: 10px 14px; background: #eee; color: #111; border: none; font-size: 0.9rem; cursor: pointer; border-radius: 6px; }
+    #result { margin-top: 20px; padding: 16px; background: #f7f7f7; border-radius: 8px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <p class="banner">DEMO — synthetic fixtures only. No transaction is looked up and no answer here is evidence for any order.</p>
+  <h1>Arc USDC evidence check: demo scenarios</h1>
+  <p class="help">Each button sends <code>{"scenario": "..."}</code> to <code>POST /check</code>. The sample receipt lives in this repository's fixtures.</p>
+  <div class="buttons" id="buttons"></div>
+  <div id="result">Pick a scenario.</div>
+  <script>
+    const scenarios = ["settled", "pending", "chain_id_mismatch", "token_address_mismatch", "amount_short", "empty_response", "native_only", "reverted", "stale"];
+    const buttons = document.getElementById("buttons");
+    const result = document.getElementById("result");
+    for (const name of scenarios) {
+      const button = document.createElement("button");
+      button.textContent = name;
+      button.addEventListener("click", async () => {
+        result.textContent = "Running " + name + "...";
+        const response = await fetch("/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ scenario: name }) });
+        result.textContent = "HTTP " + response.status + "\n" + JSON.stringify(await response.json(), null, 2);
+      });
+      buttons.appendChild(button);
+    }
+  </script>
+</body>
+</html>

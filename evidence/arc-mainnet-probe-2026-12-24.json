@@ -1,0 +1,51 @@
+{
+  "probe": "arc-readonly-probe",
+  "readOnly": true,
+  "signs": false,
+  "sendsTransactions": false,
+  "network": "eip155:5042",
+  "networkName": "Arc",
+  "rpcUrl": "https://rpc.mainnet.arc.io",
+  "explorerUrl": "https://explorer.arc.io",
+  "startedAt": "2026-12-24T02:10:54.752Z",
+  "finishedAt": "2026-12-24T02:10:54.993Z",
+  "ok": true,
+  "checks": {
+    "chainId": {
+      "method": "eth_chainId",
+      "expected": 5042,
+      "observed": 5042,
+      "match": true
+    },
+    "blockNumber": {
+      "method": "eth_blockNumber",
+      "observed": 37970199
+    },
+    "usdcCode": {
+      "method": "eth_getCode",
+      "address": "0x3600000000000000000000000000000000000000",
+      "bytecodeBytes": 1798,
+      "isContract": true
+    },
+    "usdcDecimals": {
+      "method": "eth_call",
+      "address": "0x3600000000000000000000000000000000000000",
+      "selector": "0x313ce567",
+      "expected": 6,
+      "observed": 6,
+      "match": true
+    },
+    "usdcSymbol": {
+      "method": "eth_call",
+      "address": "0x3600000000000000000000000000000000000000",
+      "selector": "0x95d89b41",
+      "observed": "USDC"
+    },
+    "nativeEmitterCode": {
+      "method": "eth_getCode",
+      "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+      "bytecodeBytes": 0,
+      "hasCode": false
+    }
+  }
+}

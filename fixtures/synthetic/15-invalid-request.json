@@ -1,0 +1,18 @@
+{
+  "id": "15-invalid-request",
+  "kind": "synthetic",
+  "category": "refused",
+  "description": "expectedAmountMinor must be a positive decimal string (as in x402-evidence-check); a JSON number is refused before any lookup.",
+  "request": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedPayer": "0x1111111111111111111111111111111111111111",
+    "expectedPayee": "0x2222222222222222222222222222222222222222",
+    "expectedAmountMinor": 1000000
+  },
+  "rpc": {},
+  "expect": {
+    "verified": false,
+    "status": "REFUSED",
+    "reason": "invalid_request"
+  }
+}
