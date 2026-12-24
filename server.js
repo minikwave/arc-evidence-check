@@ -45,6 +45,7 @@ export function createServer(reader, { demo = false } = {}) {
       return json(200, {
         status: "ok",
         mode: demo ? "demo" : "lookup",
+        demo,
         network: DEFAULT_NETWORK,
         networks: Object.keys(NETWORKS),
         readOnly: true,
