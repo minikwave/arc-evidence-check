@@ -58,6 +58,9 @@ npm start                # local HTTP service, lookup mode (http://localhost:300
 node server.js --demo    # local HTTP service, synthetic-only demo mode
 ```
 
+`node --test` reports 75 tests from 41 `test()` blocks: the 24 synthetic fixture cases, the 4
+recorded Arc testnet cases and the 9 demo scenarios are registered in `for` loops.
+
 Public demo (synthetic only, no RPC): <https://arc-evidence-check-demo-staging.up.railway.app> —
 press a scenario button, or `POST /check` with `{"scenario":"settled"}`. `GET /health` reports
 `mode`, `network` and the deployed commit. The same page is served locally by
@@ -90,7 +93,7 @@ show it, against a read-only RPC probe. Details and sources: [docs/ARC-TESTNET-P
 > resolve on 2026-12-24. The official endpoint in the docs is `https://rpc.testnet.arc.io`.
 > `rpc.testnet.arc.io` / `rpc.mainnet.arc.io` are JSON-RPC POST endpoints (a browser GET returns 404).
 > The docs page prints the system emitter as a mixed-case literal that is 41 hex digits long; the
-> address in real Arc logs is the 40-hex `0xfffffffffffffffffffffffffffffffffffe` used here.
+> address in real Arc logs is the 40-hex `0xfffffffffffffffffffffffffffffffffffffffe` used here.
 
 ## How a result is decided
 
